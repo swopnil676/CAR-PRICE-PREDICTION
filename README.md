@@ -2,6 +2,16 @@
 
 A machine learning project that predicts the selling price of a used car using a **Random Forest Regressor**. The project provides a FastAPI backend for predictions and a Streamlit frontend for user interaction.
 
+## 📸 Application Preview
+
+<img width="557" height="800" alt="image" src="https://github.com/user-attachments/assets/2dbcfc39-389b-4f65-a499-ca7b32e3e57b" />
+
+## 🌐 Live Application
+
+🚀 **Streamlit Application:** [Car Price Prediction](https://car-price-prediction-bdxxqvprffszgjrn9bej73.streamlit.app/)
+
+⚙️ **Backend API (FastAPI):** [View API Documentation](https://car-price-prediction-3-ooum.onrender.com/docs)
+
 ## ✨ Features
 
 - Predict used car selling prices using a trained Random Forest model.
@@ -10,6 +20,7 @@ A machine learning project that predicts the selling price of a used car using a
 - Input validation using Pydantic.
 - Interactive API documentation with Swagger UI.
 - Model inference using Pandas and Scikit-learn.
+- Real-time prediction results through the deployed application.
 
 ## 🛠️ Technologies Used
 
@@ -28,6 +39,8 @@ CAR-PRICE-PREDICTION/
 │   ├── main.py
 │   ├── model.py
 │   └── schema.py
+├── assets/
+│   └── application-preview.png
 ├── streamlit_app.py
 ├── models/
 │   ├── random_forest_model.pkl
@@ -37,18 +50,16 @@ CAR-PRICE-PREDICTION/
 └── train.py
 ```
 
-*Adjust the structure above to match your actual repository and the locations of your model files.*
+*Adjust the structure above to match your actual repository.*
 
 ## ⚙️ Installation
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/swopnil676/CAR-PRICE-PREDICTION
-cd car-price-api
+git clone https://github.com/swopnil676/CAR-PRICE-PREDICTION.git
+cd CAR-PRICE-PREDICTION
 ```
-
-Replace `https://github.com/swopnil676/CAR-PRICE-PREDICTION` with your actual GitHub repository URL.
 
 ### 2. Create and activate a virtual environment
 
@@ -71,44 +82,48 @@ Run the backend and frontend in **two separate terminals**.
 
 ### 1. Start the FastAPI Backend
 
-Open Terminal 1 in VS Code and navigate to the backend project root, the directory containing the `app` folder.
+Open Terminal 1 in the project root directory:
 
 ```powershell
-python -m uvicorn app.main:app --reload
+python -m uvicorn app.main:app --reload --port 8000
 ```
 
-Backend URL: https://car-price-prediction-3-ooum.onrender.com/docs
+**Local Backend URL:**
+http://127.0.0.1:8000
 
-API documentation: http://127.0.0.1:8000/docs
-
-Keep this terminal running.
+**API Documentation (Swagger UI):**
+http://127.0.0.1:8000/docs
 
 ### 2. Start the Streamlit Frontend
 
-Open Terminal 2 in VS Code and navigate to the frontend directory:
-
-```powershell
-cd frontend
-```
-
-Start the frontend:
+Open Terminal 2 in the project root directory:
 
 ```powershell
 python -m streamlit run streamlit_app.py
 ```
 
-Frontend URL: https://car-price-prediction-bdxxqvprffszgjrn9bej73.streamlit.app/
+**Local Frontend URL:**
+http://localhost:8501
 
 Keep both terminals running while using the application.
 
-> Run the commands from the correct directories. If your frontend is outside the backend project folder, navigate to its actual location instead.
+## 🧠 How It Works
+
+1. Collect car details such as car name, manufacturing year, present price, kilometers driven, fuel type, seller type, transmission, and ownership.
+2. Validate the user inputs.
+3. Send the input data from the Streamlit frontend to the FastAPI backend.
+4. Process the input features using the trained preprocessing pipeline.
+5. Load the trained Random Forest Regressor.
+6. Generate the predicted selling price.
+7. Display the prediction result in the Streamlit application.
 
 ## 🔮 Future Improvements
 
 - Improve prediction accuracy through model evaluation and feature engineering.
 - Add more visualizations and model performance metrics.
-- Deploy the frontend and backend for public access.
+- Explore advanced regression algorithms such as XGBoost.
 - Add automated tests and improved error handling.
+- Improve the user interface and experience.
 
 ## 👨‍💻 Author
 
